@@ -1,0 +1,30 @@
+# One server runs at a time (see bench.py). Same CPUs, same memory, full durability for both.
+x-limits: &limits
+  cpuset: "0-3"
+  mem_limit: 4g
+  memswap_limit: 4g
+services:
+  postgres:
+    <<: *limits
+    image: postgres:19.0
+    shm_size: 1g
+    environment: { POSTGRES_USER: bench, POSTGRES_PASSWORD: bench, POSTGRES_DB: bench }
+    command: >
+      postgres -c shared_buffers=1GB -c effective_cache_size=3GB -c work_mem=64MB -c maintenance_work_mem=512MB
+      -c max_wal_size=4GB -c random_page_cost=1.1 -c max_connections=1100
+    volumes: ["./data:/data:ro"]
+  mysql:
+    <<: *limits
+    image: mysql:9.7.4
+    environment: { MYSQL_USER: bench, MYSQL_PASSWORD: bench, MYSQL_DATABASE: bench, MYSQL_ROOT_PASSWORD: bench }
+    command: >
+      mysqld --innodb-buffer-pool-size=2560M --innodb-redo-log-capacity=4G --sort-buffer-size=64M
+      --join-buffer-size=64M --tmp-table-size=64M --max-connections=1100 --secure-file-priv=/data ${MYSQL_EXTRA:-}
+    volumes: ["./data:/data"]
+  client:
+    build: .
+    cpuset: "4-15"
+    volumes: [".:/work"]
+    working_dir: /work
+    command: sleep infinity
+    sysctls: { net.ipv4.ip_local_port_range: "1024 65000", net.ipv4.tcp_tw_reuse: "1" }  # the connection test opens thousands per second

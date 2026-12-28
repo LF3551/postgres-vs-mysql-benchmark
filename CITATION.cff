@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, code, or methodology, please cite both the repository and the engineering article below."
+title: "Postgres vs MySQL Performance: One Switch Changed the Winner — Reproducible Benchmark (postgres-vs-mysql-benchmark)"
+type: software
+authors:
+  - family-names: Aleinikov
+    given-names: Aleksei
+    website: "https://www.alekseialeinikov.com"
+repository-code: "https://github.com/LF3551/postgres-vs-mysql-benchmark"
+url: "https://www.alekseialeinikov.com/en/blog/topics/data/postgres-vs-mysql-2026"
+license: MIT
+date-released: "2026-09-10"
+preferred-citation:
+  type: article
+  title: "Postgres vs MySQL Performance: One Switch Changed the Winner"
+  authors:
+    - family-names: Aleinikov
+      given-names: Aleksei
+      website: "https://www.alekseialeinikov.com"
+  journal: "Aleksei Aleinikov Engineering Journal"
+  year: 2026
+  month: 9
+  url: "https://www.alekseialeinikov.com/en/blog/topics/data/postgres-vs-mysql-2026"
